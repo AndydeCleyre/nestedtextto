@@ -13,7 +13,7 @@ configargparse==1.10.2    # via pydoctor
 constantly==23.10.4       # via twisted
 cucumber-tag-expressions==4.1.0  # via ward, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 darglint==1.8.1           # via -r reqs/fmt-requirements.txt
-docutils==0.23            # via pydoctor
+docutils==0.23.1          # via pydoctor
 executing==2.3.0          # via stack-data
 filelock==4.3.2           # via cachecontrol
 fpyutils==4.0.1           # via md-toc
