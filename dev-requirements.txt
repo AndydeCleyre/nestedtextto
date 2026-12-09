@@ -15,7 +15,7 @@ cucumber-tag-expressions==4.1.0  # via ward, -c reqs/../test/test-requirements.t
 darglint==1.8.1           # via -r reqs/fmt-requirements.txt
 docutils==0.23.1          # via pydoctor
 executing==2.3.0          # via stack-data
-filelock==4.3.3           # via cachecontrol
+filelock==4.4.1           # via cachecontrol
 fpyutils==4.0.1           # via md-toc
 hjson==3.1.0              # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/hjson-requirements.in
 hyperlink==21.0.0         # via twisted
@@ -25,7 +25,7 @@ inform==1.37              # via nestedtext, -c reqs/../nt2/requirements.txt, -c 
 iniconfig==2.3.1          # via pytest, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 ipython==9.19.1           # via -r reqs/dev-requirements.in
 ipython-pygments-lexers==1.2.0  # via ipython
-jedi==0.20.1              # via ipython
+jedi==0.20.2              # via ipython
 jinja2==3.1.6             # via click-completion, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 lunr==0.8.1               # via pydoctor
 maml-py==0.1.1            # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/maml-requirements.in
@@ -38,10 +38,10 @@ msgpack==1.2.4            # via cachecontrol
 nestedtext==3.8           # via -c reqs/../nt2/requirements.txt, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt, -r reqs/requirements.in, -r reqs/test-without-extras-requirements.in
 nodeenv==1.12.0           # via pyright
 packaging==26.4           # via incremental, pytest, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
-parso==0.8.7              # via jedi
+parso==0.8.8              # via jedi
 pathspec==1.1.1           # via ssort
 pexpect==4.9.0            # via ipython
-platformdirs==4.14.9      # via pydoctor
+platformdirs==4.14.10     # via pydoctor
 pluggy==1.7.0             # via pytest, ward, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 plumbum==2.0.2            # via -c reqs/../nt2/requirements.txt, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt, -r reqs/doc-requirements.txt, -r reqs/requirements.in, -r reqs/test-without-extras-requirements.in
 pprintpp==0.4.0           # via ward, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
@@ -75,6 +75,6 @@ ward==0.68.0b0            # via -c reqs/../test/test-requirements.txt, -c reqs/.
 wcwidth==0.9.6            # via prompt-toolkit
 wheezy-template==3.2.6    # via -r reqs/doc-requirements.txt
 wrapt==2.5.2              # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
-xmltodict==1.1.0          # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/xml-requirements.in
+xmltodict==1.1.1          # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/xml-requirements.in
 yamlpath==3.9.1           # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
 zope-interface==8.7       # via twisted
