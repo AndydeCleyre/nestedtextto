@@ -73,7 +73,7 @@ tzdata==2026.6            # via arrow, python-dateutil, -c reqs/../nt2/requireme
 urllib3==2.8.1            # via pydoctor, requests
 ward==0.68.0b0            # via -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt, -r reqs/test-without-extras-requirements.in
 wcwidth==0.9.6            # via prompt-toolkit
-wheezy-template==3.2.7    # via -r reqs/doc-requirements.txt
+wheezy-template==3.2.8    # via -r reqs/doc-requirements.txt
 wrapt==2.5.2              # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
 xmltodict==1.1.1          # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/xml-requirements.in
 yamlpath==3.9.1           # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
