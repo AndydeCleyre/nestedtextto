@@ -1,6 +1,6 @@
 arrow==1.4.0              # via inform, -c reqs/../nt2/requirements.txt, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 asttokens==3.0.2          # via stack-data
-attrs==26.1.0             # via cattrs, pydoctor, twisted, -c reqs/../nt2/requirements.txt
+attrs==26.2.0             # via cattrs, pydoctor, twisted, -c reqs/../nt2/requirements.txt
 automat==25.4.16          # via twisted
 cachecontrol==0.15.0      # via pydoctor
 cattrs==26.2.1            # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
@@ -72,7 +72,7 @@ typing-extensions==4.16.0  # via cattrs, pyright, twisted, -c reqs/../nt2/requir
 tzdata==2026.6            # via arrow, python-dateutil, -c reqs/../nt2/requirements.txt, -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt
 urllib3==2.8.1            # via pydoctor, requests
 ward==0.68.0b0            # via -c reqs/../test/test-requirements.txt, -c reqs/../test/test-without-extras-requirements.txt, -r reqs/test-without-extras-requirements.in
-wcwidth==0.9.6            # via prompt-toolkit
+wcwidth==0.9.7            # via prompt-toolkit
 wheezy-template==3.2.8    # via -r reqs/doc-requirements.txt
 wrapt==2.5.2              # via -c reqs/../nt2/requirements.txt, -r reqs/requirements.in
 xmltodict==1.1.1          # via -c reqs/../nt2/all-requirements.txt, -c reqs/../test/test-requirements.txt, -r reqs/xml-requirements.in
