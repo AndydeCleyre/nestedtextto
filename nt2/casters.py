@@ -55,6 +55,12 @@ def _str_to_num(informal_num: str) -> int | float:
     Raises:
         ValueError: This doesn't look like enough like a number to translate.
     """
+    # Parse decimal integer literals without passing through a binary float,
+    # which rounds large integers before they can be cast back to int.
+    try:
+        return int(informal_num)
+    except ValueError:
+        pass
     try:
         num = float(informal_num)
     except ValueError as e:

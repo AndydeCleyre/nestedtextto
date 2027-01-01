@@ -1,9 +1,11 @@
 """Test JSON <-> NestedText."""
 
+import json
 from typing import cast
 
 from plumbum import LocalPath, local
 from ward import test
+from ward.expect import assert_equal, assert_is
 
 from .commands import json2nt, nt2json
 from .utils import assert_file_content, casting_args_from_schema_file
@@ -90,3 +92,68 @@ def _():
         schema_file.write(schema_content, 'utf-8')
         output = nt2json(SAMPLES / 'base.nt', schema_files=(schema_file,))
     assert_file_content(expected_file, output)
+
+
+@test("NestedText -> JSON [large decimal integers]")
+def _():
+    with local.tempdir() as tmp:
+        source = cast(LocalPath, tmp / 'large.nt')
+        source.write(
+            'positive: 9007199254740993\nnegative: -9007199254740993\n'
+            'maximum: 9223372036854775807\n',
+            'utf-8',
+        )
+        output = nt2json(source, num_paths=('positive', 'negative', 'maximum'))
+        assert_equal(
+            json.loads(output),
+            {
+                'positive': 9007199254740993,
+                'negative': -9007199254740993,
+                'maximum': 9223372036854775807,
+            },
+            "integer literals retain their exact values",
+        )
+
+
+@test("JSON -> NestedText -> JSON [large integers with generated schema]")
+def _():
+    expected = {'id': 9007199254740993, 'negative': -9223372036854775807}
+    with local.tempdir() as tmp:
+        source = cast(LocalPath, tmp / 'source.json')
+        intermediate = cast(LocalPath, tmp / 'intermediate.nt')
+        schema = cast(LocalPath, tmp / 'schema.nt')
+        source.write(json.dumps(expected), 'utf-8')
+        intermediate.write(json2nt(source), 'utf-8')
+        schema.write(json2nt(source, to_schema=True), 'utf-8')
+        assert_equal(
+            json.loads(nt2json(intermediate, schema_files=(schema,))),
+            expected,
+            "large integers survive the generated-schema round trip",
+        )
+
+
+@test("NestedText -> JSON [number syntax compatibility]")
+def _():
+    with local.tempdir() as tmp:
+        source = cast(LocalPath, tmp / 'numbers.nt')
+        source.write(
+            'fraction: 1.25\nwhole: 1.0\nexponent: 1e3\nhex: 0xdecaf\n'
+            'octal: 0o177\nbinary: 0b101\nleading: 00021\nseparators: 1_234\n'
+            'signed: +123\n',
+            'utf-8',
+        )
+        expected = {
+            'fraction': 1.25,
+            'whole': 1,
+            'exponent': 1000,
+            'hex': 912559,
+            'octal': 127,
+            'binary': 5,
+            'leading': 21,
+            'separators': 1234,
+            'signed': 123,
+        }
+        output = json.loads(nt2json(source, num_paths=tuple(expected)))
+        assert_equal(output, expected, "other number formats remain unchanged")
+        assert_is(type(output['fraction']), float, 'fraction is a float')
+        assert_is(type(output['whole']), int, 'integral float syntax is still cast to int')
